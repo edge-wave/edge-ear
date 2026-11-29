@@ -31,6 +31,11 @@ versioning follows [SemVer](https://semver.org/); before 1.0.0, any
   recording is filled with silence, so its audio keeps to the timeline.
 - The resampler's leading delay is dropped rather than handed on, so a
   resampled format no longer starts a few milliseconds late.
+- The PipeWire backend builds on pipewire-flow-rs 0.3.0, which binds the
+  C library 0.13.0; a system install of another version is passed over
+  for the vendored sources. A stream is now created paused, and a target,
+  role or format given after it connects is refused instead of being
+  quietly ignored, which the backend never did.
 
 ## [0.7.0]
 
